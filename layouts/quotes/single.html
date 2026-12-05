@@ -5,10 +5,7 @@
   <article class="quote-entry">
     {{ partial "quote.html" (dict "page" .) }}
     {{ partial "quote-commentary.html" . }}
-    <p class="meta">
-      <a href="{{ .RelPermalink }}">{{ if not .Date.IsZero }}{{ .Date.Format .Site.Params.dateformat | upper }}{{ else }}Permalink{{ end }}</a>
-      {{ with .Params.tags }} · {{ range sort . }}<a href="/tags/{{ . | urlize }}/">#{{ . | upper }}</a> {{ end }}{{ end }}
-    </p>
+    {{ partial "quote-meta.html" . }}
     <p class="meta"><a href="/quotes/">← All Quotes</a></p>
   </article>
   {{ partial "footer.html" . }}

@@ -1,0 +1,4 @@
+<p class="meta">
+  <a href="{{ .RelPermalink }}">{{ if not .Date.IsZero }}{{ .Date.Format .Site.Params.dateformat | upper }}{{ else }}Permalink{{ end }}</a>
+  {{ with .Params.tags }} · {{ range sort . }}<a href="/tags/{{ . | urlize }}/">#{{ . | upper }}</a> {{ end }}{{ end }}
+</p>

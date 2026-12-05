@@ -19,9 +19,9 @@
   <h3>
     <em>
       ⭐ My <a href="/blog/">Digital Garden</a>
-      ({{ len $allEssays }} essays
-      {{- if gt (len $tils) 0 }} &middot; {{ len $tils }} TILs{{ end }}
-      {{- if gt (len $notes) 0 }} &middot; {{ len $notes }} Jottings{{ end }}
+      (<a href="/blog/">{{ len $allEssays }} essays</a>
+      {{- if gt (len $tils) 0 }} &middot; <a href="/til/">{{ len $tils }} TILs</a>{{ end }}
+      {{- if gt (len $notes) 0 }} &middot; <a href="/jottings/">{{ len $notes }} Jottings</a>{{ end }}
       &middot; <a href="/quotes/">{{ len $quotes }} Quotes</a>
       )
     </em>
@@ -66,7 +66,13 @@
       {{ if eq $section "blog" }}
         <p class="excerpt">{{ .Description }}</p>
       {{ else }}
-        <p class="meta">{{ if eq $section "quotes" }}<a href="{{ .RelPermalink }}">{{ if not .Date.IsZero }}{{ .Date.Format .Site.Params.dateformat | upper }}{{ else }}Permalink{{ end }}</a>{{ else }}{{ if not .Date.IsZero }}{{ .Date.Format .Site.Params.dateformat | upper }}{{ end }}{{ end }}</p>
+        <p class="meta">
+          {{ if eq $section "quotes" }}
+            <a href="{{ .RelPermalink }}">{{ if not .Date.IsZero }}{{ .Date.Format .Site.Params.dateformat | upper }}{{ else }}Permalink{{ end }}</a>
+          {{ else if not .Date.IsZero }}
+            {{ .Date.Format .Site.Params.dateformat | upper }}
+          {{ end }}
+        </p>
         {{ if .Description }}<p class="excerpt">{{ .Description }}</p>{{ end }}
       {{ end }}
     </li>
