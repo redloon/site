@@ -1,4 +1,4 @@
-.PHONY: build validate lint lint-fix snapshot diff-snapshot clean setup serve serve-drafts tina screenshot pr-screenshots list-events
+.PHONY: build validate lint lint-fix snapshot diff-snapshot clean setup serve serve-drafts tina screenshot pr-screenshots list-events qa-review
 
 # Prefer local binaries: repo's hugo/ dir and node_modules/.bin take precedence over system PATH.
 # This lets make targets work without requiring mise or system-installed tools.
@@ -8,6 +8,11 @@ export PATH := $(PWD)/hugo:$(PWD)/node_modules/.bin:$(PATH)
 setup:
 	mise install
 	npm install
+
+# Render an isolated QA manifest into a new portable review directory.
+qa-review:
+	@test -n "$(MANIFEST)" || (echo "Usage: make qa-review MANIFEST=tmp/visual-qa/<run>/manifest.json [OUT=...]" && exit 1)
+	python3 .agents/skills/visual-qa-review/scripts/render_review.py "$(MANIFEST)" $(if $(OUT),--output "$(OUT)")
 
 build:
 	hugo --gc --minify --printPathWarnings

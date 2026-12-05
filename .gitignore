@@ -10,4 +10,4 @@ tmp/
 node_modules
 .env
 *.ics
-
+__pycache__/

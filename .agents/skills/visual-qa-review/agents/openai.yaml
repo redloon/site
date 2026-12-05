@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual QA Review"
+  short_description: "Feature QA with portable screenshot and video reviews"
+  default_prompt: "Use $visual-qa-review to test this feature and deliver a contextual HTML review pack."

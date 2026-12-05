@@ -12,9 +12,7 @@
 {{ with .Site.Params.keywords }}<meta name="keywords" content="{{.}}">{{ end }}
 {{ if .Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
 
-{{ template "_internal/opengraph.html" . }}
-
-{{ template "_internal/twitter_cards.html" . }}
+{{ partial "social-metadata.html" . }}
 
 {{/*  <base href="{{ .Site.BaseURL }}">  NAUGHTY messsing up my anchor links #link https://github.com/gohugoio/hugo/issues/811 */}}
 {{ if .IsHome }}
@@ -42,6 +40,10 @@
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
 <!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"> -->
 <link rel="stylesheet" href="{{ "css/main.css" | absURL }}">
+{{ if or .IsHome (eq .Section "quotes") }}
+  {{ $quotes := resources.Get "css/quotes.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $quotes.RelPermalink }}">
+{{ end }}
 {{ if eq .Section "ilc" }}
   {{ $ilc := resources.Get "css/ilc.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $ilc.RelPermalink }}">
@@ -90,6 +92,7 @@
             <li><a href="/blog/">📜 Essays</a></li>
             <li><a href="/til/">💡 TIL</a></li>
             <li><a href="/jottings/">📝 Jottings</a></li>
+            <li><a href="/quotes/">❝ Quotes</a></li>
             <li><a href="/open-questions/">🤔 Open Questions</a></li>
             <li><a href="/no-speed-limits/">⏩ No Speed Limits</a></li>
           </ul>
@@ -147,4 +150,3 @@
     </div><!-- /.navbar-collapse -->
   </div><!-- /.container-fluid -->
 </nav>
-

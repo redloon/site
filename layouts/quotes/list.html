@@ -1,0 +1,22 @@
+{{ partial "header.html" . }}
+
+<div class="container">
+  <h1 class="text-center">❝ Quotes</h1>
+  <p class="text-center" style="font-size:16px; font-weight:bold;"><span class="excalidraw-bg exc-green">{{ len .RegularPages }}</span> quotes so far.</p>
+  <p class="text-center" style="font-size:12px;">{{ .Description }}</p>
+
+  <section>
+    {{ range .RegularPages.ByPublishDate.Reverse }}
+    <article class="quote-entry">
+      {{ partial "quote.html" (dict "page" .) }}
+      {{ partial "quote-commentary.html" . }}
+      <p class="meta">
+        <a href="{{ .RelPermalink }}">{{ if not .Date.IsZero }}{{ .Date.Format $.Site.Params.dateformat | upper }}{{ else }}Permalink{{ end }}</a>
+        {{ with .Params.tags }} · {{ range sort . }}<a href="/tags/{{ . | urlize }}/">#{{ . | upper }}</a> {{ end }}{{ end }}
+      </p>
+    </article>
+    {{ end }}
+  </section>
+
+  {{ partial "footer.html" . }}
+</div>

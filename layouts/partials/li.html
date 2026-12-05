@@ -4,9 +4,9 @@
     {{ range (.Data.Pages | complement $technical_pages).ByPublishDate.Reverse }}  */}}
     {{ range .Data.Pages.ByPublishDate.Reverse }}
     <li class="list-entry">
-      <a class="list-entry-link" href="{{ .Permalink }}">{{ .Title }}</a>
+      <a class="list-entry-link" href="{{ .Permalink }}">{{ if eq .Section "quotes" }}{{ .Title | default (.File.ContentBaseName | humanize | title) }}{{ else }}{{ .Title }}{{ end }}</a>
       <p class="meta">
-        {{ if not .Date.IsZero }} {{ .Date.Format .Site.Params.dateformat | upper }}&comma; {{ .ReadingTime }} minute read{{end}}
+        {{ if not .Date.IsZero }} {{ .Date.Format .Site.Params.dateformat | upper }}{{ if ne .Section "quotes" }}&comma; {{ .ReadingTime }} minute read{{ end }}{{end}}
         <span class="category">
         {{ if isset .Params "categories" }}
         {{ $total := len .Params.categories }}

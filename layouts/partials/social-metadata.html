@@ -1,0 +1,9 @@
+{{ $metadata := partial "social-builtins.html" . }}
+{{ if and .IsPage (eq .Section "quotes") }}
+  {{ $title := .Title | default (.File.ContentBaseName | humanize | title) }}
+  {{ $replacement := printf `<meta property="og:title" content="%s">` ($title | htmlEscape) }}
+  {{ $metadata = replaceRE `<meta\s+property="og:title"\s+content="[^"]*"\s*/?>` (replace $replacement "$" "$$") $metadata }}
+  {{ $replacement = printf `<meta name="twitter:title" content="%s">` ($title | htmlEscape) }}
+  {{ $metadata = replaceRE `<meta\s+name="twitter:title"\s+content="[^"]*"\s*/?>` (replace $replacement "$" "$$") $metadata }}
+{{ end }}
+{{ $metadata | safeHTML }}

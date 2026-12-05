@@ -1,0 +1,22 @@
+{{ $page := .page }}
+<figure class="quote{{ if .preview }} quote-preview{{ end }}">
+  <blockquote{{ with $page.Params.source_url }} cite="{{ . }}"{{ end }}>
+    <span class="quote-mark quote-open" aria-hidden="true">“</span>
+    {{ if .preview }}
+    <p>{{ $page.Params.quote | markdownify | plainify | htmlUnescape | truncate 180 "…" }}</p>
+    {{ else }}
+    {{ $page.Params.quote | markdownify }}
+    {{ end }}
+    <span class="quote-mark quote-close" aria-hidden="true">”</span>
+  </blockquote>
+  {{ if or $page.Params.author $page.Params.source_title $page.Params.source_url }}
+  <figcaption class="quote-attribution">
+    {{ with $page.Params.author }}{{ . }}{{ end }}{{ if and $page.Params.author (or $page.Params.source_title $page.Params.source_url) }}, {{ end }}
+    {{ with $page.Params.source_url }}
+      <a href="{{ . }}">{{ with $page.Params.source_title }}<cite>{{ . }}</cite>{{ else }}{{ $page.Params.source_url }}{{ end }}</a>
+    {{ else }}
+      {{ with $page.Params.source_title }}<cite>{{ . }}</cite>{{ end }}
+    {{ end }}
+  </figcaption>
+  {{ end }}
+</figure>
